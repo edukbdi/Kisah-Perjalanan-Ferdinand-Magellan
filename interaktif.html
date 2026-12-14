@@ -105,7 +105,7 @@ button:focus-visible{outline:1px solid var(--brass);outline-offset:4px}
 <div id="loader">
   <div class="date">Sanlúcar de Barrameda &middot; 20 September 1519</div>
   <h1>Ekspedisi Ferdinand Magellan: <em>Kisah Pelayaran Mengelilingi Bumi Pertama</em></h1>
-  <p class="sub">Lima kapal, 270 awak, dan tiga tahun mencari jalan ke Kepulauan Rempah lewat barat. Film interaktif singkat, sekitar dua belas menit, dengan suara.</p>
+  <p class="sub">Lima kapal, 270 awak, dan tiga tahun mencari jalan ke Kepulauan Rempah lewat barat.</p>
   <div id="prog"><div id="bar"></div></div>
   <div id="step"><span id="stepName">Memeriksa perangkat</span><span id="stepPct">0%</span></div>
   <button id="begin" type="button" disabled>Mulai</button>
@@ -908,7 +908,7 @@ async function boot(){
   ['Memanaskan shader',()=>{seaG.visible=true;applyEnv(ENV.dawn);look(pose,-60,12,90,0,8,0,45);camera.position.copy(pose.p);camera.quaternion.copy(pose.q);camera.updateMatrixWorld();renderer.compile(scene,camera);renderer.render(scene,camera);seaG.visible=false;applyEnv(ENV.chart)}]];
  try{for(let i=0;i<steps.length;i++){name.textContent=steps[i][0];await nextFrame();await nextFrame();await steps[i][1]();const p=Math.round((i+1)/steps.length*100);bar.style.width=p+'%';pct.textContent=p+'%'}}
  catch(err){console.error(err);return fail('Ada yang gagal saat membangun adegan')}
- name.textContent='Siap. Paling baik dengan suara.';begin.disabled=false;PRE.on=true;
+ name.textContent=;begin.disabled=false;PRE.on=true;
  begin.addEventListener('click',()=>{if(ST.live)return;AU.init();$('#loader').classList.add('gone');$('#hud').classList.add('on');ST.live=true;lastT=performance.now();
   go(0);PRE.on=false;setTimeout(()=>{$('#loader').hidden=true},2600)});
  addEventListener('resize',resize);requestAnimationFrame(frame)}
